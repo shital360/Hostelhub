@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-    // 2 second pachhi Onboarding screen ma jaanchha
+   
     Timer(const Duration(seconds: 5), () {
       if (!mounted) return;
       Navigator.pushReplacement(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hostel_hub/pages/dashboard_screen.dart';
 
 
 import 'pages/splash_screen.dart';
@@ -9,7 +10,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const SplashScreen(),
+      home: const DashboardScreen(),
     );
   }
 }

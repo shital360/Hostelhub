@@ -107,8 +107,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   Center(
                     child: Image.asset(
                       'assets/images/logo.png',
-                      width: 120,
-                      height: 120,
+                      width: 160,
+                      height: 160,
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) => const Icon(
                         Icons.house_siding,
