@@ -1,4 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fees_screen.dart';
+import 'mess_menu_screen.dart';
+import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 const _green = Color(0xFF13703E);
 const _lightGreen = Color(0xFFE8F4EC);
@@ -28,7 +33,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       backgroundColor: _background,
       body: SafeArea(
-        child: SingleChildScrollView(
+        child: _selectedTab == 1
+            ? MessMenuScreen(onBack: () => setState(() => _selectedTab = 0))
+            : _selectedTab == 2
+            ? NotificationsScreen(onBack: () => setState(() => _selectedTab = 0))
+            : _selectedTab == 3
+            ? ProfileScreen(onBack: () => setState(() => _selectedTab = 0))
+            : SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,7 +57,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: 28),
               _quickActions(),
               const SizedBox(height: 24),
-              _sectionHeader("Today's Mess Menu", () => _open('Mess menu')),
+              _sectionHeader("Today's Mess Menu", () => setState(() => _selectedTab = 1)),
               const Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -56,7 +67,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ],
               ),
               const SizedBox(height: 24),
-              _sectionHeader('Recent Notices', () => _open('Notices')),
+              _sectionHeader('Recent Notices', () => setState(() => _selectedTab = 2)),
               const SizedBox(height: 8),
               _noticeCard(),
             ],
@@ -134,7 +145,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
         for (final (icon, label) in actions)
           Expanded(
             child: InkWell(
-              onTap: () => _open(label),
+              onTap: () {
+                if (label == 'mess') {
+                  setState(() => _selectedTab = 1);
+                } else if (label == 'Fees') {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const FeesScreen()),
+                  );
+                } else {
+                  _open(label);
+                }
+              },
               borderRadius: BorderRadius.circular(12),
               child: Column(
                 children: [
@@ -190,8 +212,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         side: const BorderSide(color: Colors.black87),
       ),
       clipBehavior: Clip.antiAlias,
-      child: const InkWell(
-        child: Padding(
+      child: InkWell(
+        onTap: () => setState(() => _selectedTab = 2),
+        child: const Padding(
           padding: EdgeInsets.all(12),
           child: Row(
             children: [
