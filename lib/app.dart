@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hostel_hub/pages/dashboard_screen.dart';
+import 'package:hostel_hub/theme/app_theme.dart';
 
-
-import 'pages/splash_screen.dart';
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -10,6 +9,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: appTheme,
       home: const DashboardScreen(),
     );
   }
