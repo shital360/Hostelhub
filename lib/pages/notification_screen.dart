@@ -1,6 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'app_style.dart';
+const _green = Color(0xFF13703E);
+const _lightGreen = Color(0xFFE8F4EC);
+const _lightOrange = Color(0xFFFFF0E5);
+const _titleColor = Color(0xFF0B3B36);
 
 // Dummy data: (icon, title, date, type)
 const _items = [
@@ -29,19 +32,28 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        PageHeader(title: 'Notifications', onBack: widget.onBack),
+        Row(
+          children: [
+            IconButton(onPressed: widget.onBack, icon: const Icon(Icons.arrow_back)),
+            const SizedBox(width: 4),
+            const Text(
+              'Notifications',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _titleColor),
+            ),
+          ],
+        ),
         const SizedBox(height: 16),
         Row(
           children: [
             for (final name in ['All', 'Notices', 'Updates'])
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   child: FilledButton(
                     onPressed: () => setState(() => _filter = name),
                     style: FilledButton.styleFrom(
-                      backgroundColor: _filter == name ? kGreen : kLightGreen,
-                      foregroundColor: _filter == name ? Colors.white : kGreen,
+                      backgroundColor: _filter == name ? _green : _lightGreen,
+                      foregroundColor: _filter == name ? Colors.white : _green,
                       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
                     ),
                     child: Text(name),
@@ -52,15 +64,31 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         ),
         const SizedBox(height: 20),
         for (final (icon, title, date, type) in visible)
-          AppTile(
-            leading: CircleAvatar(
-              radius: 24,
-              backgroundColor: type == 'Updates' ? const Color(0xFFFFF0E5) : kLightGreen,
-              child: Icon(icon, color: type == 'Updates' ? Colors.deepOrange : kGreen),
+          Card(
+            color: Colors.white,
+            margin: const EdgeInsets.only(bottom: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: const BorderSide(color: Colors.black87),
             ),
-            title: title,
-            subtitle: date,
-            onTap: () => comingSoon(context, title),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              leading: CircleAvatar(
+                radius: 24,
+                backgroundColor: type == 'Updates' ? _lightOrange : _lightGreen,
+                child: Icon(icon, color: type == 'Updates' ? Colors.deepOrange : _green),
+              ),
+              title: Text(
+                title,
+                style: const TextStyle(
+                    fontSize: 15, fontWeight: FontWeight.bold, color: _titleColor),
+              ),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(date),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+            ),
           ),
       ],
     );
