@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'app_style.dart';
+import '../theme/app_style.dart';
 
 // Dummy data
 const _members = [
